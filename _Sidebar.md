@@ -2,6 +2,7 @@
 
 # **Functions with flowchart**
 
+* [O2OData](https://github.com/EdwinChingate/O2O/wiki/O2OData)
 
 # Functions without a flowchart
 
@@ -18,7 +19,6 @@
 * [ModulesDetMax](https://github.com/EdwinChingate/O2O/wiki/ModulesDetMax)
 * [ModulesK_Nearst](https://github.com/EdwinChingate/O2O/wiki/ModulesK_Nearst)
 * [NeoPower](https://github.com/EdwinChingate/O2O/wiki/NeoPower)
-* [O2OData](https://github.com/EdwinChingate/O2O/wiki/O2OData)
 * [O2Omachine](https://github.com/EdwinChingate/O2O/wiki/O2Omachine)
 * [Pre_SelectCentroid](https://github.com/EdwinChingate/O2O/wiki/Pre_SelectCentroid)
 * [RT_Diference](https://github.com/EdwinChingate/O2O/wiki/RT_Diference)
