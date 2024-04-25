@@ -2,9 +2,9 @@
 
 # **Functions with flowchart**
 
+* [ChargeDataSet](https://github.com/EdwinChingate/O2O/wiki/ChargeDataSet)
 * [O2OData](https://github.com/EdwinChingate/O2O/wiki/O2OData)
 * [O2Omachine](https://github.com/EdwinChingate/O2O/wiki/O2Omachine)
-* [JoiningSpectrum](https://github.com/EdwinChingate/O2O/wiki/JoiningSpectrum)
 * [JoinSpectra](https://github.com/EdwinChingate/O2O/wiki/JoinSpectra)
 * [SpectraSpectrum](https://github.com/EdwinChingate/O2O/wiki/SpectraSpectrum)
 
@@ -12,11 +12,11 @@
 
 * [AdjacencyMatGen](https://github.com/EdwinChingate/O2O/wiki/AdjacencyMatGen)
 * [Centroids](https://github.com/EdwinChingate/O2O/wiki/Centroids)
-* [ChargeDataSet](https://github.com/EdwinChingate/O2O/wiki/ChargeDataSet)
 * [ClusterStats](https://github.com/EdwinChingate/O2O/wiki/ClusterStats)
 * [DistanceKernel](https://github.com/EdwinChingate/O2O/wiki/DistanceKernel)
 * [DistanceRT_mz_space](https://github.com/EdwinChingate/O2O/wiki/DistanceRT_mz_space)
 * [EmptyModules](https://github.com/EdwinChingate/O2O/wiki/EmptyModules)
+* [JoiningSpectrum](https://github.com/EdwinChingate/O2O/wiki/JoiningSpectrum)
 * [MaxIntCentroids](https://github.com/EdwinChingate/O2O/wiki/MaxIntCentroids)
 * [ModulesDet](https://github.com/EdwinChingate/O2O/wiki/ModulesDet)
 * [ModulesDetMax](https://github.com/EdwinChingate/O2O/wiki/ModulesDetMax)
