@@ -4,6 +4,9 @@
 
 * [O2OData](https://github.com/EdwinChingate/O2O/wiki/O2OData)
 * [O2Omachine](https://github.com/EdwinChingate/O2O/wiki/O2Omachine)
+* [JoiningSpectrum](https://github.com/EdwinChingate/O2O/wiki/JoiningSpectrum)
+* [JoinSpectra](https://github.com/EdwinChingate/O2O/wiki/JoinSpectra)
+* [SpectraSpectrum](https://github.com/EdwinChingate/O2O/wiki/SpectraSpectrum)
 
 # Functions without a flowchart
 
@@ -14,7 +17,6 @@
 * [DistanceKernel](https://github.com/EdwinChingate/O2O/wiki/DistanceKernel)
 * [DistanceRT_mz_space](https://github.com/EdwinChingate/O2O/wiki/DistanceRT_mz_space)
 * [EmptyModules](https://github.com/EdwinChingate/O2O/wiki/EmptyModules)
-* [JoinSpectra](https://github.com/EdwinChingate/O2O/wiki/JoinSpectra)
 * [MaxIntCentroids](https://github.com/EdwinChingate/O2O/wiki/MaxIntCentroids)
 * [ModulesDet](https://github.com/EdwinChingate/O2O/wiki/ModulesDet)
 * [ModulesDetMax](https://github.com/EdwinChingate/O2O/wiki/ModulesDetMax)
