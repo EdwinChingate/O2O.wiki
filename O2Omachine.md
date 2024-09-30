@@ -1,71 +1,49 @@
-![](https://github.com/EdwinChingate/O2O/blob/main/Flowcharts/DarkFlowcharts/O2Omachine.svg)
-
-The `O2Omachine` function is the core analytical engine of the workflow for identifying and characterizing O2O pairs in heavy oxygen-labeled HRMS data. It takes preprocessed signal data from the `O2OData` function and executes a sequence of operations to identify, group, and statistically analyze potential O2O pairs. This involves several steps: building an adjacency matrix to define relationships between signals, identifying cluster centroids, grouping signals into clusters based on their proximity to centroids, and finally summarizing the characteristics and statistical significance of each cluster.
+The `O2OMachine` function processes mass spectrometry data to identify and analyze potential isotopic clusters, in the context of heavy oxygen (O18) labeling. It groups signals into modules based on their proximity in m/z and retention time, then calculates statistical properties of these clusters, including tests for significant differences in m/z that indicate the presence of isotopic pairs.
 
 ### Workflow and Function Calls
 
-1.  **Adjacency Matrix Generation**:
-    *   [[AdjacencyMatGen]]: This function constructs an adjacency matrix that represents the relationships between signals based on their m/z and RT proximity. Signals are considered neighbors if their m/z and RT differences fall within specified tolerances (`max_mz_Tol`, `max_RT_Tol`). The resulting adjacency matrix is a binary matrix where a '1' indicates that two signals are neighbors and a '0' indicates that they are not.
+1.  **Generate Adjacency Matrix:** Calls the [[AdjacencyMatGen]] function, passing the input `SignalsMat` and `max_mz_Tol`. This generates an adjacency matrix representing the connectivity of signals based on their proximity in m/z space, using `max_mz_Tol` as a threshold for determining adjacency.
+2.  **Identify Centroids:** Utilizes the [[Centroids]] function with arguments `SignalsMat`, `AdjacencyMatrix`, `FeaturesNumber`, `MinSignals`, and `MinIntKernel`. This step identifies clusters of signals within the data, using the adjacency matrix and other input parameters to guide the clustering process.
+3.  **Generate Raw Kernel:** Employs the [[RawKernel]] function with inputs `SignalsMat`, `KernelIDs`, and `alpha`. This calculates and compiles statistical summaries of the identified clusters using the `alpha` parameter, for significance testing.
+4.  **Assign Modules Using K-Nearest Neighbors:** Calls the [[ModulesK_Nearst]] function, providing `SignalsMat`, `Kernel`, and `SafetyFactor` as arguments. This step assigns signals to modules (clusters) using a k-nearest neighbors approach based on their proximity to the previously identified kernel (representative points of the clusters).
+5.  **Summarize Clusters:**  Executes the [[SummaryClusters]] function with inputs `SignalsMat`, `Modules`, `MinNumberCandidatesClustering`, `alpha`, and `TheoricalDif`. This step calculates and compiles statistical summaries for each of the modules, likely including comparisons of m/z distributions using a Welch test and the provided `TheoricalDif` value (representing the expected mass shift from O18 labeling) to assess significant differences indicative of isotopic pairs.
+6.  **Output Results:**  Finally, the `to_excel()` method is called on the object returned by `SummaryClusters`, writing the results to an Excel file named after the input dataset (`DataSetName`).
+7.  **Cleanup:**  The function concludes by deleting variables (`AdjacencyMatrix`, `KernelIDs`, `Kernel`, `SummaryCluster`, `Modules`) and calling `gc.collect()` for garbage collection to free up memory.
 
-2.  **Centroid Identification**:
-    *   [[Centroids]]: This function identifies cluster centroids from the preprocessed signal data using the generated adjacency matrix. It employs a modified density-based clustering approach where signals with high intensities and multiple neighbors within the defined tolerances are prioritized as potential centroids. The number of centroids identified is limited by the `FeaturesNumber` parameter.
+### Functions Calling O2OMachine
 
-3.  **Kernel Construction**:
-    *   [[RawKernel]]: This function calculates and compiles statistics for the identified centroids. These statistics, which include average m/z, average RT, standard deviations, and confidence intervals, form the basis for characterizing each cluster.
-
-4.  **Signal Clustering**:
-    *   [[ModulesK_Nearst]]: This function assigns each signal to its nearest centroid based on the calculated distances in the m/z and RT dimensions. This step groups signals into preliminary clusters centered around the previously identified centroids.
-
-5.  **Cluster Summarization and Filtering**:
-    *   [[SummaryClusters]]: This function performs a final analysis on each cluster, calculating statistics for each cluster, considering both light and heavy isotopes. It applies statistical tests to assess the significance of the observed mass differences between signals within a cluster, helping to confirm whether they represent true O2O pairs. Clusters that do not meet the specified criteria, such as having too few signals (`MinNumberCandidatesClustering`) or not exhibiting a statistically significant mass difference, are filtered out.
-
-6.  **Output Generation**:
-    *   The final output is written to an Excel file (.xlsx), providing a summary of the identified O2O clusters and their associated statistics.
+*   [[O2OData]]
 
 ### Parameters
 
-*   [[min_mz`, `max_mz]]: Defines the m/z range for analysis.
-*   [[minInt]]: Sets the minimum intensity threshold for signals to be considered.
-*   [[MinSignalsSpectra]]: Specifies the minimum number of signals required in a spectrum.
-*   [[ML]]:  Indicates the MS level for analysis.
-*   [[MinDif`, `MaxDif]]: Define the mass difference range expected between unlabeled and labeled species.
-*   [[min_RT`, `max_RT]]: Defines the retention time window for analysis.
-*   [[max_mz_Tol]]: Defines the m/z tolerance for grouping signals during adjacency matrix construction.
-*   [[max_RT_Tol]]: Sets the RT tolerance for grouping signals in the adjacency matrix.
-*   [[FeaturesNumber]]:  Limits the number of O2O features identified.
-*   [[MinSignals]]: Specifies the minimum number of signals required for a valid O2O cluster.
-*   [[MinIntKernel]]: Sets the minimum intensity threshold for an O2O cluster.
-*   [[alpha]]: Determines the significance level for statistical tests.
-*   [[MaxDeep]]: Controls the depth of signal connection exploration during clustering.
-*   [[SafetyFactor]]:  Influences the selection of potential cluster centroids.
-*   [[TheoricalDif]]: Represents the theoretical mass difference between unlabeled and labeled species.
-*   [[MinNumberCandidatesClustering]]:  Sets the minimum number of candidate signals for cluster analysis.
+*   [[min\_mz]]: Minimum m/z value.
+*   [[max\_mz]]: Maximum m/z value. 
+*   [[minInt]]: Minimum intensity value. 
+*   [[MinSignalsSpectra]]: Sets a minimum signal count threshold in the O2OData function, preventing the analysis of datasets with fewer signals than the defined threshold.
+*   [[ML]]: MS level for analysis.
+*   [[MinDif]]: Minimum m/z difference. This parameter is related to the expected mass shifts due to isotopic labeling.
+*   [[MaxDif]]: Maximum m/z difference. This parameter is related to the expected mass shifts due to isotopic labeling.
+*   [[min\_RT]]: Minimum retention time. 
+*   [[max\_RT]]: Maximum retention time. 
+*   [[max\_mz\_Tol]]: Maximum m/z tolerance, passed as an argument to the `AdjacencyMatGen` function, used for defining signal adjacency based on m/z proximity.
+*   [[max\_RT\_Tol]]: Maximum retention time tolerance. 
+*   [[FeaturesNumber]]: Number of features or clusters, is passed as an argument to the `Centroids` function.
+*   [[MinSignals]]: Minimum number of signals, passed as an argument to the `Centroids` function. It acts as a threshold for the minimum size of a cluster to be considered.
+*   [[MinIntKernel]]: Minimum intensity for kernel, passed as an input to the `Centroids` function. It is ultimately utilized in the `MaxIntCentroids` function to establish a baseline intensity threshold (calculated as 1.5 times its value) for identifying significant signals within mass spectrometry data. 
+*   [[alpha]]: Alpha value, related to statistical significance, passed as an argument to both the `RawKernel` and `SummaryClusters` functions.  It influences significance testing or confidence interval calculations.
+*   [[MaxDeep]]: Maximum depth, passed to the `Centroids` function. The MaxDeep parameter is used in the ModulesDetMax function to limit how many levels deep the function will explore when identifying clusters of related signals in the data
+*   [[SafetyFactor]]: Safety factor, passed as input to the `ModulesK_Nearst` function. 
+*   [[TheoricalDif]]: Theoretical difference, representing the expected mass shift due to heavy oxygen (O18) labeling, passed as an argument to the `SummaryClusters` function for comparison with observed mass differences.
+*   [[MinNumberCandidatesClustering]]: Minimum number of candidates for clustering, provided as input to the `SummaryClusters` function.  It serves as a filter, only processing clusters that meet this minimum size criterion.
 
-### Input Data
+### Input
 
-*   [[SignalsMat]]:  The `O2Omachine` function receives the preprocessed signal data as a NumPy array, `SignalsMat`. A NumPy array containing the preprocessed signal data, including m/z values, intensities, retention times, and other relevant information. Each row in the array represents a single signal.
-*   [[DataSetName]]: The name of the dataset being processed. This name is used for the output file.
+*   [[DataSetName]]: A string representing the name of the dataset being analyzed. Used when saving output to an Excel file.
+*   [[SignalsMat]]: A NumPy matrix that stores information, including m/z values, intensity values, retention times, and potentially other characteristics, about signals detected in a mass spectrometry experiment for use in various analytical functions
 
 ### Output
 
-*   **Excel file (.xlsx)**: The function outputs its results to an Excel file (.xlsx) named using `DataSetName`. This file contains a summary of the identified and characterized O2O clusters and their associated statistics:
-    *   **Pass**: A binary indicator (0 or 1) signifying whether the cluster passed the defined significance tests.
-    *   **AverageRT\_1, StdRT\_1**: Average and standard deviation of retention times for unlabeled signals in the cluster.
-    *   **AverageMZ\_1, StdMZ\_1**: Average and standard deviation of m/z values for unlabeled signals in the cluster.
-    *   **l\_1**: The number of unlabeled signals in the cluster.
-    *   **ConfidenceIntervalDa\_1, ConfidenceInterval\_1**: Confidence interval for the mass of unlabeled signals in Daltons and in ppm, respectively.
-    *   **SumInt\_1**: Sum of intensities for unlabeled signals in the cluster.
-    *   **AverageRT\_2, StdRT\_2**: Average and standard deviation of retention times for labeled signals in the cluster.
-    *   **AverageMZ\_2, StdMZ\_2**:  Average and standard deviation of m/z values for labeled signals in the cluster.
-    *   **l\_2**: The number of labeled signals in the cluster.
-    *   **ConfidenceIntervalDa\_2, ConfidenceInterval\_2**: Confidence interval for the mass of labeled signals in Daltons and in ppm, respectively.
-    *   **SumInt\_2**: Sum of intensities for labeled signals in the cluster.
-    *   **Difference**: The calculated mass difference between paired signals within the cluster.
-    *   **ConfidenceInterval**: Confidence interval for the mass difference.
-    *   **ConfidenceInterval(ppm)\_dif**: Confidence interval for the mass difference in ppm.
-    *   **ConfidenceInterval(ppm)\_mz1**:  Confidence interval for the m/z of unlabeled signals in ppm.
-    *   **ConfidenceInterval(ppm)\_mz2**:  Confidence interval for the m/z of labeled signals in ppm.
-    *   **tref**:  The critical value from the t-distribution used in statistical tests.
-    *   **stMix**:  The pooled standard error used in statistical tests.
+While the function does not explicitly return a value, it generates an Excel file named after the input `DataSetName` (appended with ".xlsx") containing summarized information about the identified clusters and their statistical properties, likely including results from comparisons of m/z distributions relevant to the analysis of isotopic pairs, potentially in the context of heavy oxygen (O18) labeling.
+
 
 

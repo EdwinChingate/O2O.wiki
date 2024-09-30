@@ -1,45 +1,42 @@
+The `O2OData` function iterates through mass spectrometry datasets present within a specified folder and, if the datasets meet certain criteria, subjects them to analysis by the `O2Omachine` function. 
 
-![](https://github.com/EdwinChingate/O2O/blob/main/Flowcharts/DarkFlowcharts/O2OData.svg)
+### Workflow and Function Calls
 
-The `O2OData` function is designed to analyze high-resolution mass spectrometry (HRMS) data from samples labeled with heavy oxygen. It focuses on identifying and characterizing pairs of signals representing the same molecule with and without heavy oxygen incorporation. 
+1.  **Define Data Folder Path:** The function first constructs the path to the folder containing the mass spectrometry datasets using the input `Folder` variable and string concatenation. This path is stored in the `DataFolder` variable.
+2.  **Iterate through Datasets:** The `O2OData` function then enters a loop, iterating through each file name within the `DataFolder` directory using `os.listdir()`.
+3.  **Print Dataset Name:** Inside the loop, the function prints the name of the current dataset using the `print` function.
+4.  **Load Dataset:** The [[ChargeDataSet]] function is called to load the data from the current dataset file into a `DataSet` object.
+5.  **Process Dataset with 'JoinSpectra':** The function calls [[JoinSpectra]], passing the loaded `DataSet` and several input parameters. This function returns a result, which is stored in the `SignalsMat` variable.
+6.  **Reset DataSet Object:** The `reset()` method is called on the `DataSet` object, likely to clear its contents and prepare it for potential reuse or deallocation.
+7.  **Conditional Analysis with 'O2Omachine':** The function checks if the length of `SignalsMat` (obtained from `JoinSpectra`) exceeds the value specified by the `MinSignalsSpectra` parameter. If this condition is met, the [[O2Omachine]] function is called with the dataset name (`DataSetName`) and `SignalsMat`, along with other input parameters.
+8.  **Cleanup:** The `del SignalsMat` statement removes the `SignalsMat` variable, followed by a call to `gc.collect()` to trigger garbage collection and reclaim unused memory. This cleanup process aims to manage memory usage, especially when handling large datasets.
 
-### Functions Called by O2OData
-
-*   [[ChargeDataSet]]: This function is responsible for loading the HRMS data from the designated mzML file. It takes the dataset name as input and returns a `DataSet` object containing the spectral data.
-*   [[JoinSpectra]]:  This function preprocesses the spectral data, combining signals across consecutive spectra while adhering to specified filter parameters. It contributes to preparing the data for the subsequent analysis by `O2Omachine`.
-*   [[O2Omachine]]: This function is the core analytical engine of the workflow. It takes the prepared signal data and executes a series of operations to identify, group, and statistically analyze potential O2O pairs.
 
 ### Parameters
 
-*   [[Folder]]: Specifies the directory containing the mzML data files.
-*   [[min_mz`, `max_mz]]: Define the m/z range to include in the analysis. Signals outside this range are ignored.
-*   [[minInt]]: Sets the minimum intensity threshold for signals to be considered. Signals below this threshold are filtered out.
-*   [[MinSignalsSpectra]]: Specifies the minimum number of signals required within a spectrum for processing. Spectra with fewer signals than this threshold are excluded from the analysis.
-*   [[ML]]:  Specifies the MS level for analysis (e.g., 1 for MS1 data). This parameter allows targeting specific levels of mass spectrometry data.
-*   [[MinDif`, `MaxDif]]: Define the expected mass difference range between unlabeled and labeled species, guiding the pairing process. Signal pairs with mass differences outside this range are unlikely to be considered O2O pairs.
-*   [[min_RT`, `max_RT]]:  Set the retention time window for analysis. Signals with retention times outside this window are disregarded.
-*   [[max_mz_Tol]]:  Defines the m/z tolerance for grouping signals during the adjacency matrix construction. It determines the maximum m/z difference allowed between two signals to be considered neighbors.
-*   [[max_RT_Tol]]: Sets the RT tolerance for grouping signals in the adjacency matrix. Similar to `max_mz_Tol`, it determines the maximum RT difference allowed for two signals to be considered neighbors.
-*   [[FeaturesNumber]]: Sets a limit on the maximum number of O2O features to identify.
-*   [[MinSignals]]: Specifies the minimum number of signals required to constitute a valid O2O cluster. Clusters with fewer signals than this threshold are discarded.
-*   [[MinIntKernel]]: Defines the minimum intensity threshold for an O2O cluster. Clusters with an intensity below this threshold are filtered out.
-*   [[alpha]]: Sets the significance level used for statistical tests. This parameter determines the stringency of the statistical evaluation of potential O2O pairs.
-*   [[MaxDeep]]:  Controls the depth of signal connection exploration during clustering.  A higher value allows for the exploration of more distant connections but increases computational cost.
-*   [[SafetyFactor]]: Influences the selection of potential cluster centroids. This parameter fine-tunes the clustering process.
-*   [[TheoricalDif]]: Represents the theoretical mass difference between unlabeled and heavy oxygen-labeled species. This value is crucial for assessing the likelihood of identified signal pairs being true O2O pairs.
-*   [[MinNumberCandidatesClustering]]: Sets the minimum number of candidate signals required for cluster analysis.  Clusters with fewer candidates than this threshold are excluded from further analysis.
+*   [[Folder]]: A string specifying the name of the folder that contains the mass spectrometry datasets to be processed. Defaults to 'Data'.
+*   [[min\_mz]]: Minimum m/z value. This parameter is passed directly to the `JoinSpectra` and `O2Omachine` functions.
+*   [[max\_mz]]: Maximum m/z value, also passed directly to `JoinSpectra` and `O2Omachine`.
+*   [[minInt]]: Minimum intensity value. This parameter is passed as an input to both the `JoinSpectra` and `O2Omachine` functions.
+*   [[MinSignalsSpectra]]: This parameter, used in a conditional statement, likely sets a threshold for the minimum number of signals required in a spectrum for further processing with `O2Omachine`.
+*   [[ML]]: This parameter, passed to both `JoinSpectra` and `O2Omachine`, likely represents a target MS level used in data processing.
+*   [[MinDif]]: Minimum m/z difference, provided as an input to both `JoinSpectra` and `O2Omachine`.  This parameter is related to the expected mass shifts due to isotopic labeling.
+*   [[MaxDif]]: Maximum m/z difference. Like `MinDif`, this parameter is passed to `JoinSpectra` and `O2Omachine` and is involved in filtering or identifying isotopic pairs based on mass differences.
+*   [[min\_RT]]: Minimum retention time, passed as an input to `JoinSpectra` and `O2Omachine`.
+*   [[max\_RT]]: Maximum retention time. Similar to `min_RT`, this parameter is provided to `JoinSpectra` and `O2Omachine`.
+*   [[max\_mz\_Tol]]: Maximum m/z tolerance. This parameter is passed as an input to the `O2Omachine` function.
+*   [[max\_RT\_Tol]]: Maximum retention time tolerance, provided as an input to the `O2Omachine` function.
+*   [[FeaturesNumber]]: This parameter, passed to `O2Omachine`; it is the number of features or peaks to be considered or extracted during data analysis.
+*   [[MinSignals]]: Minimum number of signals, passed to `O2Omachine`.
+*   [[MinIntKernel]]: Minimum intensity for kernel. This parameter is provided as input to the `O2Omachine` function and relate to a threshold used in a kernel density estimation or a related algorithm.
+*   [[alpha]]: Alpha value. This parameter, associated with statistical significance, is passed as input to the `O2Omachine` function.
+*   [[MaxDeep]]: Maximum depth. This parameter is provided as input to the `O2Omachine` function and relate to the depth of a search algorithm or a recursive process.
+*   [[SafetyFactor]]: Safety factor, passed to `O2Omachine`. 
+*   [[TheoricalDif]]: Theoretical difference. This parameter, provided as input to `O2Omachine`, represents a theoretical mass difference, related to the mass shift induced by heavy oxygen (O18) labeling.
+*   [[MinNumberCandidatesClustering]]: Minimum number of candidates for clustering. This parameter is passed to the `O2Omachine` function and is used as a threshold to determine if a cluster of signals is substantial enough for further analysis.
 
-### Input Data
+### Input
 
-*   **mzML files**: The primary input data for `O2OData` is a set of mzML files, each containing HRMS data for a sample. These files contain the raw spectral data, including m/z values, intensities, and retention times, which form the basis of the analysis.
-
-### Output
-
-*   **Excel files (.xlsx):** The primary output of `O2OData` is a set of Excel files, one for each processed mzML file. Each output file provides a summary of the identified O2O clusters and their associated statistics. These summaries typically include:
-    *   Information about whether a cluster passed the defined significance tests.
-    *   Statistical measures for the m/z and RT of both unlabeled and labeled counterparts within each cluster, including averages, standard deviations, and confidence intervals.
-    *   The calculated mass difference between paired signals within each cluster, which is crucial for validating the presence of heavy oxygen incorporation.
-    *   The statistical significance of the observed mass differences, indicating the confidence level in classifying the identified signal pairs as true O2O pairs.
-
+*   [[Folder]]: it is the folder name containing mass spectrometry datasets in mzML format as input.
 
 

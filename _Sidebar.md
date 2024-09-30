@@ -1,15 +1,15 @@
 
 
-# **Functions with flowchart**
+# **Functions with full documentation**
 
-* [ChargeDataSet](https://github.com/EdwinChingate/O2O/wiki/ChargeDataSet)
 * [O2OData](https://github.com/EdwinChingate/O2O/wiki/O2OData)
 * [O2Omachine](https://github.com/EdwinChingate/O2O/wiki/O2Omachine)
+
+# In preparing documentation
+
+* [ChargeDataSet](https://github.com/EdwinChingate/O2O/wiki/ChargeDataSet)
 * [JoinSpectra](https://github.com/EdwinChingate/O2O/wiki/JoinSpectra)
 * [SpectraSpectrum](https://github.com/EdwinChingate/O2O/wiki/SpectraSpectrum)
-
-# Functions without a flowchart
-
 * [AdjacencyMatGen](https://github.com/EdwinChingate/O2O/wiki/AdjacencyMatGen)
 * [Centroids](https://github.com/EdwinChingate/O2O/wiki/Centroids)
 * [ClusterStats](https://github.com/EdwinChingate/O2O/wiki/ClusterStats)
