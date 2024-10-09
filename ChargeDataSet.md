@@ -10,7 +10,7 @@ The `ChargeDataSet` function prepares a mass spectrometry dataset for analysis. 
 
 ### Functions Calling ChargeDataSet
 
-The sources indicate that the `ChargeDataSet` function is called by the `O2OData` function. 
+*   [[O2OData]]
 
 ### Parameters
 
