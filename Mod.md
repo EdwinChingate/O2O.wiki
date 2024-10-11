@@ -1,0 +1,5 @@
+
+
+### Functions using Mod:
+
+- [[ModulesDet]]
